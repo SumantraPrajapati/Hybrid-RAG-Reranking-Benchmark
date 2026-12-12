@@ -1,0 +1,92 @@
+[
+  {
+    "query": "Which matrix factorization works on rectangular non-square matrices without needing positive semi-definiteness?",
+    "relevant_ids": ["doc_01"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "Why does factorization fail if a Hermitian matrix is not strictly positive definite?",
+    "relevant_ids": ["doc_03"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "How do you solve linear least squares stably without forming A^T A?",
+    "relevant_ids": ["doc_04"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "Fix for ERR-7094X in PagedAttention",
+    "relevant_ids": ["doc_06"],
+    "category": "exact_code_lookup"
+  },
+  {
+    "query": "What causes ERR-7094Y during NVLink prefill?",
+    "relevant_ids": ["doc_07"],
+    "category": "exact_code_lookup"
+  },
+  {
+    "query": "tok_rev_44a EOS token 128009 infinite generation bug",
+    "relevant_ids": ["doc_08"],
+    "category": "exact_code_lookup"
+  },
+  {
+    "query": "Which optimizer drops the second-moment variance buffer completely and uses sign updates?",
+    "relevant_ids": ["doc_10"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "Which optimizer approximates second moments using row and column sums to save RAM?",
+    "relevant_ids": ["doc_11"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "Optimizer using Hutchinson diagonal Hessian estimation every k steps",
+    "relevant_ids": ["doc_12"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "Which consensus protocol allows out-of-order log holes and skips Phase 1 with a stable proposer?",
+    "relevant_ids": ["doc_14"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "How many nodes are needed to survive f malicious arbitrary faults?",
+    "relevant_ids": ["doc_15"],
+    "category": "paraphrase_conceptual"
+  },
+  {
+    "query": "Which index compresses residual vectors using Voronoi cells to reduce memory?",
+    "relevant_ids": ["doc_17"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "How to stop large lexical keyword scores from overpowering cosine similarity when merging lists?",
+    "relevant_ids": ["doc_18"],
+    "category": "paraphrase_conceptual"
+  },
+  {
+    "query": "rollback_idx_09.sql migration requirement",
+    "relevant_ids": ["doc_19"],
+    "category": "exact_code_lookup"
+  },
+  {
+    "query": "Which build fixed worker_pool_drain() above 32768 tokens without removing embed_sync?",
+    "relevant_ids": ["doc_20"],
+    "category": "exact_code_lookup"
+  },
+  {
+    "query": "Why are sequential SSTable flushes faster than in-place page updates for heavy write loads?",
+    "relevant_ids": ["doc_21"],
+    "category": "paraphrase_conceptual"
+  },
+  {
+    "query": "How does DPO avoid training a separate reward model?",
+    "relevant_ids": ["doc_23"],
+    "category": "hard_negative_semantic"
+  },
+  {
+    "query": "RL algorithm that removes the critic network by normalizing rewards across G sampled outputs",
+    "relevant_ids": ["doc_24"],
+    "category": "hard_negative_semantic"
+  }
+]

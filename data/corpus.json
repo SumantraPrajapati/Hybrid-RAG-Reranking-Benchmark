@@ -1,0 +1,122 @@
+[
+  {
+    "id": "doc_01",
+    "title": "Singular Value Decomposition (SVD)",
+    "text": "Singular Value Decomposition (SVD) factorizes any m x n real or complex matrix A into U * Sigma * V^T, where U and V are orthogonal matrices and Sigma is a diagonal matrix of non-negative singular values. Unlike eigendecomposition, SVD works on non-square rectangular matrices and does not require positive semi-definiteness."
+  },
+  {
+    "id": "doc_02",
+    "title": "Eigendecomposition of Square Matrices",
+    "text": "Eigendecomposition factorizes a square n x n diagonalizable matrix A into Q * Lambda * Q^-1, where columns of Q are eigenvectors and Lambda contains eigenvalues. It is strictly undefined for non-square rectangular matrices and may produce complex eigenvalues for asymmetric real matrices."
+  },
+  {
+    "id": "doc_03",
+    "title": "Cholesky Decomposition",
+    "text": "Cholesky decomposition factors a Hermitian, positive-definite square matrix A into L * L^T, where L is a lower triangular matrix with real and positive diagonal entries. It is roughly twice as fast as LU decomposition for solving linear systems but fails immediately if the matrix is not strictly positive-definite."
+  },
+  {
+    "id": "doc_04",
+    "title": "QR Decomposition",
+    "text": "QR decomposition expresses an m x n matrix A with linearly independent columns as the product of an orthogonal matrix Q and an upper triangular matrix R. It is widely used for solving linear least-squares problems stably without forming the ill-conditioned normal equations A^T A."
+  },
+  {
+    "id": "doc_05",
+    "title": "Principal Component Analysis (PCA)",
+    "text": "Principal Component Analysis (PCA) projects high-dimensional centered data onto orthogonal principal axes that maximize variance. Numerically, PCA is computed by taking the SVD of the mean-centered data matrix rather than explicitly computing the covariance matrix."
+  },
+  {
+    "id": "doc_06",
+    "title": "Error Code ERR-7094X: GPU KV-Cache Fragmentation",
+    "text": "Incident ERR-7094X occurs during long-context inference when contiguous virtual memory blocks in the PagedAttention KV-cache pool drop below 4%. Mitigation: set block_size=16 and enable kv_cache_defrag_threshold=0.12 in the inference engine config."
+  },
+  {
+    "id": "doc_07",
+    "title": "Error Code ERR-7094Y: Tensor Parallel AllReduce Timeout",
+    "text": "Incident ERR-7094Y triggers when NCCL AllReduce synchronization across NVLink worker ranks exceeds 3000ms during prefill. Mitigation: verify peer-to-peer GPU topology with nvidia-smi topo -m and increase NCCL_ASYNC_ERROR_HANDLING=1."
+  },
+  {
+    "id": "doc_08",
+    "title": "Error Code ERR-8120B: Tokenizer Vocabulary Offset Mismatch",
+    "text": "Incident ERR-8120B happens when loading a LoRA adapter trained on base tokenizer revision tok_rev_44a onto a quantized checkpoint using tok_rev_45b, causing special EOS token ID 128009 to shift and produce endless generation loops."
+  },
+  {
+    "id": "doc_09",
+    "title": "AdamW Optimizer Decoupled Weight Decay",
+    "text": "AdamW decouples weight decay from the adaptive gradient update step, applying L2 shrinkage directly to the weights after computing momentum and RMSProp-style variance scaling. Standard L2 regularization in vanilla Adam scales weight decay inversely with gradient magnitude, hurting generalization."
+  },
+  {
+    "id": "doc_10",
+    "title": "Lion Optimizer (EvoLved Sign Momentum)",
+    "text": "The Lion optimizer tracks only a single first-order momentum buffer and updates parameters using the sign() operation, producing uniform update magnitudes across all dimensions. It uses less memory than AdamW because it eliminates the second-moment variance buffer v_t, but requires a 3x to 10x smaller learning rate."
+  },
+  {
+    "id": "doc_11",
+    "title": "Adafactor Memory-Efficient Optimizer",
+    "text": "Adafactor reduces optimizer memory footprint in large transformer training by factorizing the second-moment accumulator matrix into row and column sums instead of storing full element-wise squared gradients. Unlike Lion, it still approximates adaptive per-parameter learning rates."
+  },
+  {
+    "id": "doc_12",
+    "title": "Sophia Second-Order Clipped Optimizer",
+    "text": "Sophia estimates the diagonal Hessian using Hutchinson's method every k steps and clips element-wise updates by the curvature estimate. This allows Sophia to converge in roughly half the steps of AdamW on autoregressive language modeling pretraining."
+  },
+  {
+    "id": "doc_13",
+    "title": "Raft Consensus Leader Election",
+    "text": "Raft achieves distributed consensus by decomposing the problem into leader election, log replication, and safety. A candidate node becomes leader only if its committed log is at least as up-to-date as a majority of followers, preventing stale nodes from overwriting committed entries."
+  },
+  {
+    "id": "doc_14",
+    "title": "Multi-Paxos Consensus Protocol",
+    "text": "Multi-Paxos optimizes basic single-decree Paxos by electing a stable proposer that skips the Phase 1 prepare round for subsequent log instances. Unlike Raft, Paxos allows log holes to be filled out-of-order and permits any node with a high ballot number to propose values."
+  },
+  {
+    "id": "doc_15",
+    "title": "PBFT Byzantine Fault Tolerance",
+    "text": "Practical Byzantine Fault Tolerance (PBFT) tolerates up to f malicious or arbitrary-faulty replicas in a cluster of 3f + 1 nodes using a three-phase pre-prepare, prepare, and commit broadcast protocol. Unlike Raft or Paxos, PBFT does not assume fail-stop crash-only nodes."
+  },
+  {
+    "id": "doc_16",
+    "title": "HNSW Vector Index Parameters",
+    "text": "Hierarchical Navigable Small World (HNSW) graphs control build-time recall versus memory via parameter M (max bidirectional links per node) and efConstruction (dynamic candidate list size during insertion). Query-time search accuracy is tuned independently using efSearch."
+  },
+  {
+    "id": "doc_17",
+    "title": "IVF-PQ Vector Quantization",
+    "text": "Inverted File with Product Quantization (IVF-PQ) partitions vector space into nlist Voronoi cells using k-means and compresses residual vectors into m sub-quantizer codes. It drastically lowers RAM usage compared to HNSW flat graphs at the cost of lower recall."
+  },
+  {
+    "id": "doc_18",
+    "title": "Reciprocal Rank Fusion (RRF) Formula",
+    "text": "Reciprocal Rank Fusion merges heterogeneous ranked lists without score calibration using RRF(d) = sum(1 / (k + rank_i(d))), where k=60 dampens top-rank outliers. It prevents unbounded BM25 lexical scores from dominating bounded cosine similarity scores."
+  },
+  {
+    "id": "doc_19",
+    "title": "Internal Release v2.14.8-rc3 Changelog",
+    "text": "Build v2.14.8-rc3 deprecates legacy endpoint /api/v1/embed_sync and introduces flag --enable-fp8-kv-quant for Hopper GPUs. Note: rolling back from v2.14.8-rc3 requires running schema migration script rollback_idx_09.sql first."
+  },
+  {
+    "id": "doc_20",
+    "title": "Internal Release v2.14.9-hotfix2 Changelog",
+    "text": "Build v2.14.9-hotfix2 patches a race condition in async batching queue worker_pool_drain() when max_batch_tokens exceeds 32768. Unlike v2.14.8-rc3, this build keeps /api/v1/embed_sync active for backward compatibility."
+  },
+  {
+    "id": "doc_21",
+    "title": "B-Tree vs LSM-Tree Write Amplification",
+    "text": "Log-Structured Merge-trees (LSM-trees) convert random writes into sequential SSTable flushes, yielding superior write throughput for write-heavy workloads compared to in-place B-Tree page updates, though background compaction introduces write and read amplification."
+  },
+  {
+    "id": "doc_22",
+    "title": "B+Tree Range Scan Performance",
+    "text": "B+Trees store all data records exclusively in leaf nodes linked together via sibling pointers, enabling fast sequential range scans without traversing internal routing nodes. Read latency is predictable at O(log_B N) disk page lookups."
+  },
+  {
+    "id": "doc_23",
+    "title": "Direct Preference Optimization (DPO) Loss",
+    "text": "Direct Preference Optimization (DPO) eliminates the need for an explicit reward model and PPO reinforcement learning loop by reparameterizing the RLHF objective directly into a binary cross-entropy loss over chosen and rejected response log-probability ratios scaled by beta."
+  },
+  {
+    "id": "doc_24",
+    "title": "GRPO Group Relative Policy Optimization",
+    "text": "Group Relative Policy Optimization (GRPO) removes the separate value/critic network used in PPO by sampling a group of G outputs for each prompt and computing each output's advantage relative to the group's mean and standard deviation reward."
+  }
+]
