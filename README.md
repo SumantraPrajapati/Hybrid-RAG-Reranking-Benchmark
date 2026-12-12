@@ -82,8 +82,17 @@ Running `python evaluate.py` on the 24-doc / 18-query dataset (`k = 3`, CPU):
 
 - **Reciprocal Rank Fusion (RRF)**: Instead of trying to normalize cosine similarities (`[-1, 1]`) and BM25 scores (unbounded), RRF only uses each chunk's 1-based rank:
 
-  $$\text{RRF}(d) = \sum_{r \in \{\text{dense}, \text{bm25}\}} \frac{1}{k + \text{rank}_r(d)}$$
 
+```math
+\mathrm{RRF}(d) = \sum_{r \in \mathcal{R}} \frac{1}{k + \mathrm{rank}_r(d)}, \qquad \mathcal{R} = \{\text{dense},\ \text{BM25}\}
+```
+
+| Symbol | Matlab |
+|---|---|
+| $d$ | Document ya chunk |
+| $\mathcal{R}$ | Retrievers ka set (dense aur BM25) |
+| $\mathrm{rank}_r(d)$ | Retriever $r$ ki list mein $d$ ki position (1 se shuru) |
+| $k$ | Smoothing constant (aam taur par 60) |
   With $k = 60$, a chunk that shows up near the top of *both* lists beats a chunk that only spiked in one.
 
 - **MRR@3 (Mean Reciprocal Rank)**: Looks at the rank $r_q \in \{1, 2, 3\}$ of the *first* relevant doc in the top 3 ($1/r_q$, or $0$ if missed) and averages across all $Q$ queries:
